@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cdw0kqobwmlxm"]
+
+[ext_resource type="Script" uid="uid://ca6mdac6xi40x" path="res://character_body_3d.gd" id="1_jplk6"]
+[ext_resource type="Texture2D" uid="uid://co072pj2jp1j3" path="res://scenes/tilemap.png" id="1_p5ow7"]
+[ext_resource type="Texture2D" uid="uid://bo1frr4wofs2n" path="res://sprite/characters/player.png" id="2_p5ow7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1tmj"]
+shading_mode = 0
+albedo_texture = ExtResource("1_p5ow7")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yguum"]
+size = Vector2(20, 20)
+
+[node name="Node2D5" type="Node3D" unique_id=339824442]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1873728631]
+material_override = SubResource("StandardMaterial3D_j1tmj")
+mesh = SubResource("PlaneMesh_yguum")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1033489867]
+script = ExtResource("1_jplk6")
+
+[node name="Sprite3D" type="Sprite3D" parent="CharacterBody3D" unique_id=589201746]
+offset = Vector2(0, 24)
+pixel_size = 0.075
+billboard = 2
+texture_filter = 0
+texture = ExtResource("2_p5ow7")
+hframes = 6
+vframes = 10
+frame = 5
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=2111954666]
+transform = Transform3D(1, 0, 0, 0, 0.7660445, 0.64278764, 0, -0.64278764, 0.7660445, 0, 5, 6)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=234191325]
+transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, 0, 0, 0)
+light_color = Color(0.988, 1, 0.82, 1)
+light_energy = 1.275
+shadow_enabled = true
